@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+---
+name: enershift-ml-service
+services:
+    ml-service:
+        build:
+            context: .
+        ports:
+            - "127.0.0.1:${APP_PORT:-8000}:8000"
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "/app/.venv/bin/python",
+                    "-c",
+                    "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()",
+                ]
+            interval: 5s
+            timeout: 3s
+            retries: 5
+            start_period: 5s
