@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+---
+name: Continous Integration/pl
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
+permissions:
+    contents: read
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+jobs:
+    quality:
+        name: Verify code quality
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Set up uv
+              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+              with:
+                  version: latest-known
+                  require-checksums: true
+                  enable-cache: true
+            - name: Install Python
+              run: uv python install
+            - name: Install dependencies
+              run: uv sync --locked
+            - name: Check formatting
+              run: uv run --locked ruff format --check .
+            - name: Lint Python with Ruff
+              run: uv run --locked ruff check .
+            - name: Check types
+              run: uv run --locked mypy
+            - name: Run tests
+              run: uv run --locked pytest
+    docker:
+        name: Verify Docker image
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Lint the Dockerfile
+              uses: hadolint/hadolint-action@v3.5.0
+              with:
+                  dockerfile: Dockerfile
+                  config: ./.hadolint.yaml
+            - name: Validate Docker Compose configuration
+              run: docker compose --env-file .env.example config --quiet
+            - name: Build and start the service
+              run: docker compose --env-file .env.example up --build --wait --wait-timeout 60
+            - name: Check the health endpoint
+              run: |
+                  response="$(curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8000/health)"
+                  test "$response" = '{"status":"ok"}'
+            - name: Show service logs on failure
+              if: failure()
+              run: docker compose --env-file .env.example logs
+            - name: Remove the service
+              if: always()
+              run: docker compose --env-file .env.example down
