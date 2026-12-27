@@ -1,0 +1,14 @@
+.git
+.github
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.mypy_cache
+**/.pytest_cache
+**/.ruff_cache
+**/dist
+**/build
+**/.env*
+**/*.pem
+**/*.key
+**/.DS_Store
