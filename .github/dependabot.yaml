@@ -32,3 +32,7 @@ updates:
       multi-ecosystem-group: dependencies
       labels:
           - "deps"
+      ignore:
+          # Keep the Docker image on the Python minor version pinned in .python-version.
+          - dependency-name: python
+            versions: [">= 3.15"]
