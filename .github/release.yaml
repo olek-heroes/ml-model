@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-release-config.json
+# Grupuje pull requesty w informacjach o wydaniu generowanych przez GitHub.
+---
+changelog:
+    categories:
+        - title: Zmiany niezgodne wstecz
+          labels:
+              - breaking-change
+        - title: Nowe funkcje
+          labels:
+              - enhancement
+              - feature
+        - title: Poprawki
+          labels:
+              - bug
+        - title: Prace porządkowe
+          labels:
+              - documentation
+              - deps
+              - maintenance
+              - refactor
+        - title: Pozostałe zmiany
+          labels:
+              - "*"
