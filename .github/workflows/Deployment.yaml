@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# Publikuje obraz usługi ML w GHCR i wdraża go na VPS.
+---
+name: Wdrożenie usługi ML
+on:
+    workflow_dispatch:
+    release:
+        types: [published]
+permissions:
+    contents: read
+concurrency:
+    group: ml-service-production
+    cancel-in-progress: false
+defaults:
+    run:
+        shell: bash
+jobs:
+    publish:
+        name: Zbuduj i opublikuj obraz
+        if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+        runs-on: ${{ vars.VPS_PLATFORM == 'linux/arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+        timeout-minutes: 30
+        permissions:
+            contents: read
+            packages: write
+        outputs:
+            image: ${{ steps.publish.outputs.image }}
+        env:
+            VPS_PLATFORM: ${{ vars.VPS_PLATFORM || 'linux/amd64' }}
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Publish the image to GHCR
+              id: publish
+              shell: bash
+              env:
+                  GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: bash .github/scripts/deployment/PublishImage.sh
+    deploy:
+        name: Wdróż obraz na VPS
+        needs: publish
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        steps:
+            - name: Check out the deployment scripts
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Deploy over SSH
+              shell: bash
+              env:
+                  ML_IMAGE: ${{ needs.publish.outputs.image }}
+                  VPS_HOST: ${{ secrets.VPS_HOST }}
+                  VPS_USER: ${{ secrets.VPS_USER }}
+                  VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+                  VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+                  VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+              run: bash .github/scripts/deployment/DeployOverSsh.sh
