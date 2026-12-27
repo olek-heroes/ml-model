@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+# Zbiera propozycje funkcji i opisy problemów, które te funkcje mają rozwiązać.
+---
+name: Propozycja funkcji
+description: Zaproponuj nową funkcję lub ulepszenie.
+body:
+    - type: textarea
+      id: problem
+      attributes:
+          label: Jaki problem rozwiąże ta funkcja?
+          description: Krótko opisz problem, który chcesz rozwiązać.
+          placeholder: Podaj krótki opis. Konkretny przykład możesz opisać poniżej.
+      validations:
+          required: true
+    - type: textarea
+      id: proposed-change
+      attributes:
+          label: Proponowana zmiana
+          description: Jaka zmiana jest potrzebna?
+          placeholder: Opisz, jak funkcja powinna działać.
+      validations:
+          required: true
+    - type: textarea
+      id: use-case
+      attributes:
+          label: Przykład zastosowania
+          description: Opisz sytuację, w której ta funkcja by się przydała.
+          placeholder: Zadanie to [zadanie]. Ta funkcja pozwoliłaby osiągnąć [wynik].
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Rozważane alternatywy
+          description: Opisz wypróbowane obejścia lub inne rozważane sposoby rozwiązania problemu.
+    - type: textarea
+      id: related-material
+      attributes:
+          label: Powiązane odnośniki lub zrzuty ekranu
+          description: Dodaj odnośniki do powiązanych zgłoszeń, przykłady lub zrzuty ekranu ilustrujące propozycję.

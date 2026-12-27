@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+# Zbiera zgłoszenia błędów oraz informacje potrzebne do ich odtworzenia.
+---
+name: Zgłoszenie błędu
+description: Zgłoś napotkany problem.
+body:
+    - type: textarea
+      id: bug-description
+      attributes:
+          label: Co się stało?
+          description: Krótko opisz, co się stało.
+          placeholder: Podaj krótki opis. Szczegóły możesz dodać w kolejnych polach.
+      validations:
+          required: true
+    - type: textarea
+      id: expected-behavior
+      attributes:
+          label: Oczekiwane zachowanie
+          description: Jakiego zachowania oczekiwano?
+          placeholder: Opisz oczekiwany wynik lub wklej przykładowy wynik.
+      validations:
+          required: true
+    - type: textarea
+      id: reproduction-steps
+      attributes:
+          label: Kroki odtworzenia błędu
+          description: Jeśli wiesz, jak odtworzyć błąd, wypisz kolejne kroki.
+    - type: input
+      id: affected-version
+      attributes:
+          label: Wersja, w której wystąpił błąd
+          description: Podaj numer wydania lub identyfikator commita, w którym wystąpił błąd.
+    - type: textarea
+      id: environment
+      attributes:
+          label: Środowisko
+          description: Podaj system operacyjny, przeglądarkę lub inne używane narzędzia istotne dla zgłoszenia.
+          placeholder: Wklej informacje o środowisku. Możesz też podać polecenia, których użyto do ich zebrania.
+    - type: textarea
+      id: logs-or-screenshots
+      attributes:
+          label: Materiały diagnostyczne
+          description: Wklej komunikaty o błędach lub załącz zrzuty ekranu pokazujące problem.
