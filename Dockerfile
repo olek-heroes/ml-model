@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/astral-sh/uv:0.11.7 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 # The shared base is an intermediate stage. The runtime declares the OCI labels.
 # hadolint ignore=DL3049
-FROM python:3.14-slim AS python-base
+FROM python:3.15-slim AS python-base
 
 FROM python-base AS builder
 WORKDIR /app
