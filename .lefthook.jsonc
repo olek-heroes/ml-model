@@ -1,0 +1,38 @@
+{
+    "$schema": "https://lefthook.dev/schema.json",
+    "glob_matcher": "doublestar",
+    "pre-commit": {
+        "jobs": [
+            {
+                "name": "lint-staged",
+                "glob": "**/*.py",
+                "run": "uv run --locked ruff check --force-exclude -- {staged_files}"
+            },
+            {
+                "name": "format-staged",
+                "glob": "**/*.py",
+                "run": "uv run --locked ruff format --check --force-exclude -- {staged_files}"
+            }
+        ]
+    },
+    "pre-push": {
+        "jobs": [
+            {
+                "name": "format-check",
+                "run": "uv run --locked ruff format --check ."
+            },
+            {
+                "name": "lint",
+                "run": "uv run --locked ruff check ."
+            },
+            {
+                "name": "typecheck",
+                "run": "uv run --locked mypy"
+            },
+            {
+                "name": "test",
+                "run": "uv run --locked pytest"
+            }
+        ]
+    }
+}
